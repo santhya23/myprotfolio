@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santhya Loganathan | UX Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #00d4ff;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f0f23;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(139, 92, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .resume-btn {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white !important;
+            padding: 0.6rem 1.2rem !important;
+            margin-left: 0.5rem;
+        }
+
+        .resume-btn:hover {
+            background: linear-gradient(90deg, var(--secondary), var(--primary)) !important;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Dashboard Page */
+        .dashboard {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 5% 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            width: 100%;
+        }
+
+        .name-title {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .company-highlight {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Resume Button in Dashboard */
+        .resume-section {
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .resume-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(90deg, #ff6b6b, #ffa726);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .resume-download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(90deg, #ffa726, #ff6b6b);
+        }
+
+        /* Page Headers */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 140px;
+        }
+
+        .page-header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: #aaa;
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .separator {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+            margin: 2rem auto;
+        }
+
+        /* Academics Page */
+        .academics-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 5% 100px;
+        }
+
+        .academic-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .academic-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .academic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .academic-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .academic-title i {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .academic-institution {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .academic-period {
+            color: #aaa;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .academic-period i {
+            color: var(--primary);
+        }
+
+        .academic-description {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .academic-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(0, 212, 255, 0.2));
+            color: var(--secondary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .academic-score i {
+            color: var(--primary);
+        }
+
+        /* Skills Page */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            padding: 0 5% 100px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .skill-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .skill-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #ddd;
+        }
+
+        .skill-list li::before {
+            content: '▸';
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Certificates Page */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            padding: 0 5% 100px;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .cert-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .cert-content {
+            padding: 1.5rem;
+        }
+
+        .cert-content h3 {
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+            font-size: 1.4rem;
+        }
+
+        .cert-content p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projects Page */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            padding: 0 5% 100px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(139, 92, 246, 0.1);
+            text-align: center;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            text-align: center;
+        }
+
+        .project-header h3 {
+            color: white;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+
+        .tech-tag {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .project-link:hover {
+            background: rgba(0, 212, 255, 0.1);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Page Container */
+        .page-container {
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .page.active {
+            display: block;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f0f23;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(139, 92, 246, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .nav-links a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .name-title {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.6rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .academic-card {
+                padding: 2rem;
+            }
+            
+            .academic-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(15, 15, 35, 0.98);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: var(--transition);
+                gap: 1.5rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .menu-btn {
+                display: block;
+            }
+            
+            .social-links {
+                gap: 0.8rem;
+            }
+            
+            .social-links a {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .name-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .description {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                min-width: 180px;
+                padding: 0.9rem 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .academic-card {
+                padding: 1.5rem;
+            }
+            
+            .academic-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .name-title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .page-header {
+                padding-top: 120px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .projects-grid,
+            .certificates-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .academic-title {
+                font-size: 1.3rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .resume-download-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-overlay" id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo"></a>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="#skills" class="nav-link" data-page="skills">
+                <i class="fas fa-cogs"></i> Skills
+            </a>
+            <a href="#certificates" class="nav-link" data-page="certificates">
+                <i class="fas fa-certificate"></i> Certificates
+            </a>
+            <a href="#projects" class="nav-link" data-page="projects">
+                <i class="fas fa-code"></i> Projects
+            </a>
+            <a href="#academics" class="nav-link" data-page="academics">
+                <i class="fas fa-graduation-cap"></i> Academics
+            </a>
+            <a href="https://drive.google.com/file/d/10wZmvD8aBQ98wTwuvERwhubaG9aIhxz3/view?usp=sharing" 
+               target="_blank" 
+               class="nav-link resume-btn">
+                <i class="fas fa-file-alt"></i> Resume
+            </a>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/santhya-loganathan-a38055243?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/santhya23" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+        
+        <div class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <div class="page active" id="dashboard">
+        <div class="dashboard">
+            <div class="hero-content">
+                <h1 class="name-title">Santhya Loganathan</h1>
+                <h2 class="subtitle">Aspiring UX Developer</h2>
+                <p class="description">
+                   Blending creativity and usability to craft meaningful digital experiences and impactful visual designs.
+                </p>
+                <p class="description">
+                    I am a passionate UI/UX designer who enjoys creating clean, user-friendly, 
+and visually engaging digital experiences. 
+I focus on understanding user needs and transforming ideas into intuitive designs
+that balance creativity with usability.
+
+                </p>
+                <p class="description">
+                    Currently seeking opportunities at <span class="company-highlight"></span> to contribute 
+                    my skills in UX development and create impactful digital solutions.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary nav-link" data-page="projects">
+                        <i class="fas fa-code"></i> View Projects
+                    </a>
+                    <a href="#skills" class="btn btn-secondary nav-link" data-page="skills">
+                        <i class="fas fa-cogs"></i> My Skills
+                    </a>
+                </div>
+                
+                <div class="resume-section">
+                    <a href="https://drive.google.com/file/d/10wZmvD8aBQ98wTwuvERwhubaG9aIhxz3/view?usp=sharing" 
+                       target="_blank" 
+                       class="resume-download-btn">
+                        <i class="fas fa-download"></i> Download My Resume (PDF)
+                    </a>
+                    <p style="color: #aaa; margin-top: 1rem; font-size: 0.9rem;">
+                        Click to view or right-click to download
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Page -->
+    <div class="page" id="skills">
+        <div class="page-container">
+            <div class="page-header">
+                <h1>Skills</h1>
+                <p class="page-subtitle">A blend of technical expertise and creative problem-solving</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Frontend Development</h3>
+                    <ul class="skill-list">
+                        <li>HTML5, CSS3, JavaScript</li>
+                        <li>React.js Basics</li>
+                        <li>Responsive Web Design</li>
+                        <li>UI Implementation</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>UX/UI Design</h3>
+                    <ul class="skill-list">
+                        <li>User Research & Personas</li>
+                        <li>Wireframing & Prototyping</li>
+                        <li>Figma & Adobe XD</li>
+                        <li>Usability Testing</li>
+                        <li>Design Systems</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Backend</h3>
+                    <ul class="skill-list">
+                        <li>Python (Django Basics)</li>
+                        <li>MySQL Database Management</li>
+                        <li>REST API Integration</li>
+                        <li>Git & GitHub</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Tools</h3>
+                    <ul class="skill-list">
+                        <li>Figma</li>
+                        <li>Adobe XD</li>
+                        <li>Canva</li>
+                        <li>Photoshop</li>
+                        <li>Illustrator</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificates Page -->
+    <div class="page" id="certificates">
+        <div class="page-container">
+            <div class="page-header">
+                <h1>Certificates</h1>
+                <p class="page-subtitle">Validating my knowledge and commitment to continuous learning</p>
+            </div>
+            <div class="certificates-grid">
+                <div class="cert-card" onclick="window.open('https://drive.google.com/file/d/1zIRFuKf2JhEVg-8P7ks5cWmCwMB2Y0NJ/view?usp=sharing', '_blank')">
+                    <div class="cert-image">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Cyber Security Essentials</h3>
+                        <p>Department of Information Technology</p>
+                        <p>Completed a value‑added course on Cyber Security & Crime, earning 74/100 from NGM College, Pollachi.
+This reflects formal  learning in cybersecurity foundations, showing both academic initiative and a good score in a specialized topic.</p>
+                    </div>
+                </div>
+                 <div class="cert-card" onclick="window.open('https://drive.google.com/file/d/1dOZgAKtX8A0Sf8xomo0wzkIO8-kNYsPi/view?usp=sharing', '_blank')">
+                    <div class="cert-image">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Power BI Workshop</h3>
+                        <p>Accent Techno Soft</p>
+                        <p>Attended a one‑day workshop on Microsoft Power BI conducted by Accent Techno Soft in collaboration with NGM College.
+Demonstrates hands‑on exposure to data visualization and business intelligence tools. Useful for roles or projects that involve analyzing data, creating dashboards, or presenting insights from datasets—skills that complement both technical and design work.</div>
+                </div>
+                
+                <div class="cert-card" onclick="window.open('https://drive.google.com/file/d/1t0ah-5P3354KE3brDTnhJxb_Val72Ecp/view?usp=sharing', '_blank')">
+                    <div class="cert-image">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>Web Development Training</h3>
+                        
+                        <p>Completed a web development training program with Internzvalley.
+Shows practical skills in building websites or web applications, backed by a structured training experience. Internzvalley positions itself as a platform focused on practical learning and supporting students, with a track record of thousands of users and professional mentorship</div>
+                </div>
+                <div class="cert-card" onclick="window.open('https://drive.google.com/file/d/1bmlCLQvfii53JflD2TyLL2Z470HN7Rh6/view?usp=sharing', '_blank')">
+                    <div class="cert-image">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3>IIC Competition</h3>
+                        <p>Institution's Innovation Council</p>
+                        <p>Participated in an intra‑institutional start‑up competition organized by NGM College.
+Highlights teamwork, entrepreneurial mindset, and exposure to idea‑generation or pitching environments within a college‑level innovation framework. Good to show curiosity beyond coursework and willingness to engage in campus innovation events.</div>
+                </div>
+               
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Page -->
+    <div class="page" id="projects">
+        <div class="page-container">
+            <div class="page-header">
+                <h1>Projects</h1>
+                <p class="page-subtitle">Showcasing practical applications of my skills and creativity</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Ticketing System</h3>
+                        <p>Full-stack Web Application</p>
+                    </div>
+                    <div class="project-content">
+                        <p>Created a web-based ticketing system using HTML, CSS, JavaScript, and TinyDB. Allowed staff to raise and track lab issues, monitor resolution status, and give feedback, improving issue management efficiency.<div class="project-tech">
+                            <span class="tech-tag">HTML</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/santhya23" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                            <a href="https://ticketingsys23.onrender.com/" class="project-link disabled">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Pharmacy Inventory Management</h3>
+                        <p>Web Application</p>
+                    </div>
+                    <div class="project-content">
+                        <p>Developed a medicine inventory system with CRUD operations, automated stock updates, low-stock alerts, and expiry tracking. Designed a responsive UI using HTML, CSS, and JavaScript to reduce manual errors and improve accuracy.<div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Tkinter</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Database Design</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/santhya23/saravana_mediacls.git" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                            <a href="#" class="project-link disabled">Download (Soon)</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Home Appliance Credit System</h3>
+                        <p>Desktop Application</p>
+                    </div>
+                    <div class="project-content">
+                        <p>Built a credit-based appliance management system using VB.NET and SQL Server. Enabled customer purchases on credit with automated payment collection, customer records, and secure transaction handling.<div class="project-tech">
+                            <span class="tech-tag">.Net</span>
+                            <span class="tech-tag">Web Page</span>
+                            <span class="tech-tag">Database</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/santhya23/Homeappliance/blob/70a6eaccd6afac7d04929dbfc6166b368b958897/Home%20Appliance.exe" target="_blank" class="project-link">
+                                <i class="fas fa-download"></i> Download EXE
+                            </a>
+                            <a href="https://github.com/santhya23/Homeappliance" target="_blank" class="project-link">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academics Page -->
+    <div class="page" id="academics">
+        <div class="page-container">
+            <div class="page-header">
+                <h1>Academic Journey</h1>
+                <p class="page-subtitle">My educational background</p>
+                <div class="separator"></div>
+            </div>
+            
+            <div class="academics-container">
+                <div class="academic-card">
+                    <h3 class="academic-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        Bachelor of Science - Information Technology
+                    </h3>
+                    <p class="academic-institution">Nallamuthu Gounder Mahalingam College of Arts and Science</p>
+                    <p class="academic-period">
+                        <i class="far fa-calendar-alt"></i>
+                        2023 - 2026
+                    </p>
+                    <p class="academic-description">
+                        Iam an undergraduate B.Sc. Information Technology student with a focused academic interest in UI/UX design and frontend development. 
+                        My learning emphasizes user-centered design principles, interface usability, and the effective implementation of visual designs into functional web interfaces.
+
+Through academic projects and structured training, I have explored design research, user flows, wireframing, prototyping, and responsive web design, ensuring alignment between user needs and technical feasibility.
+                    </p>
+                    <div class="academic-score">
+                        <i class="fas fa-star"></i>
+                        CGPA: 7.0/10.0
+                    </div>
+                </div>
+
+                <div class="academic-card">
+                    <h3 class="academic-title">
+                        <i class="fas fa-school"></i>
+                        Higher Secondary Education
+                    </h3>
+                    <p class="academic-institution">Shri Vigneswara Matriculation School</p>
+                    <p class="academic-period">
+                        <i class="far fa-calendar-alt"></i>
+                        2022 - 2023
+                    </p>
+                    <p class="academic-description">
+                        Computer Science Stream with Mathematics. Focused on programming fundamentals, 
+                        data structures, and computer applications. Active participation in science exhibitions 
+                        and technical competitions.
+                    </p>
+                    <div class="academic-score">
+                        <i class="fas fa-chart-line"></i>
+                        Percentage: 72%
+                    </div>
+                </div>
+
+               
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>©Santhya Loganathan | Aspiring UX Developer</p>
+        <p>Contact: santhyalogu2006@gmail.com</p>
+    </footer>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Page Navigation
+        const pages = document.querySelectorAll('.page');
+        const navLinksAll = document.querySelectorAll('.nav-link');
+        
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            navLinksAll.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected page
+            const activePage = document.getElementById(pageId);
+            activePage.classList.add('active');
+            
+            // Add active class to clicked nav link
+            const activeLink = document.querySelector(`[data-page="${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Close mobile menu if open
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            // Scroll to top of page
+            window.scrollTo(0, 0);
+        }
+
+        // Add click event to nav links
+        navLinksAll.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Don't prevent default for resume link (external)
+                if (link.classList.contains('resume-btn')) {
+                    return;
+                }
+                
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+                
+                // Update URL hash without scrolling
+                history.pushState(null, null, `#${pageId}`);
+            });
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.substring(1) || 'dashboard';
+            showPage(hash);
+        });
+
+        // Check initial hash on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash.substring(1) || 'dashboard';
+            showPage(initialHash);
+        });
+
+        // Add animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.skill-card, .cert-card, .project-card, .academic-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
